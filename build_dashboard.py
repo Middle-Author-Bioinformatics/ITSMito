@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an offline Tortuga dashboard beside the saved cohort results."""
+"""Build an offline ITSMito dashboard beside the saved cohort results."""
 from __future__ import annotations
 
 import argparse
@@ -470,7 +470,7 @@ def build_data(root, title=None, bold_metadata=None, export_graphs=False):
             config = read_json(sample/'run_config.json', samples[-1]['warnings'])
             metadata_sources.append(bold_metadata or config.get('options', {}).get('bold_metadata'))
     if not samples:
-        raise ValueError('No saved Tortuga sample summaries found in this directory')
+        raise ValueError('No saved ITSMito sample summaries found in this directory')
     resolve_coi_names(samples, metadata_sources)
     from graph_evidence import report_graphs, source_graph_files
     for sample in samples:
@@ -521,7 +521,7 @@ def write_dashboard(root, title=None, bold_metadata=None):
     assets = Path(__file__).parent/'dashboard_assets'
     template = (assets/'dashboard.html').read_text()
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-    logo = base64.b64encode((assets/'shore-crab.png').read_bytes()).decode('ascii')
+    logo = base64.b64encode((assets/'itsmito-logo.png').read_bytes()).decode('ascii')
     html = template.replace('__BRAND_IMAGE__', 'data:image/png;base64,'+logo)
     html = html.replace('/*__STYLE__*/', (assets/'dashboard.css').read_text())
     html = html.replace('/*__SCRIPT__*/', (assets/'dashboard.js').read_text()).replace('__REPORT_DATA__', payload)
@@ -532,7 +532,7 @@ def write_dashboard(root, title=None, bold_metadata=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_dir', type=Path, help='Completed Tortuga results directory')
+    parser.add_argument('run_dir', type=Path, help='Completed ITSMito results directory')
     parser.add_argument('--title', help='Display title; defaults to the results directory name')
     parser.add_argument('--bold-metadata', type=Path, help='BOLD metadata TSV; defaults to the saved run configuration')
     args = parser.parse_args(argv)

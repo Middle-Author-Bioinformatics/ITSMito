@@ -7,28 +7,32 @@ For the new unified entry point, use `pipeline_controller.sh` with
 Use the existing installations. No environment creation, manual activation, or
 config-generation step is needed for normal execution.
 
+New checkout examples use `/home/ark/MAB/bin/ITSMito`. If your existing checkout
+is `/home/ark/MAB/bin/Tortuga`, keep using that path; renaming the directory is
+not required. The GitHub project and documentation are now named ITSMito.
+
 For a new installation, follow **[Download and prepare the databases](DATABASES.md)**
 before running. It includes download sources, preparation commands and the exact
 resource paths used below. Skip steps for databases already prepared on TheBelly.
 
 ## Run
 
-Tortuga wraps both branches. ITSME remains in its own Git repository, and can now
-be fetched or updated through Tortuga's setup command:
+ITSMito wraps both branches. ITSME remains in its own Git repository, and can now
+be fetched or updated through ITSMito's setup command:
 
 ```bash
-git -C /home/ark/MAB/bin/Tortuga pull --ff-only
-bash /home/ark/MAB/bin/Tortuga/install.sh --update-itsme
+git -C /home/ark/MAB/bin/ITSMito pull --ff-only
+bash /home/ark/MAB/bin/ITSMito/install.sh --update-itsme
 ```
 
 This reuses the existing Conda environments and databases. It clones ITSME if
 missing, otherwise fast-forwards a clean ITSME checkout. It refuses local edits
 or unrelated destination directories. Run the same unified controller below.
 
-From the cloned Tortuga repository, run from `base`:
+From the cloned ITSMito repository, run from `base`:
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/pipeline_controller.sh \
+bash /home/ark/MAB/bin/ITSMito/pipeline_controller.sh \
     --pipeline both \
     -i /home/ark/MAB/NOAA/CA_intertidal/raw_reads \
     --samples /home/ark/MAB/NOAA/CA_intertidal/CA_intertidal_samples_full_taxonomy.tsv \

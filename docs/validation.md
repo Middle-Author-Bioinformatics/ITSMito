@@ -135,4 +135,3 @@ Short COI references and conservative confidence/missing-evidence cases are
 covered. DOM checks exercise sequence popovers, selected paths, shared nodes,
 hierarchy and gene counts. Actual Belly data and visual browser rendering were
 not available for this update.
-

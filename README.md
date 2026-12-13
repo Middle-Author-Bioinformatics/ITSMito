@@ -1,15 +1,25 @@
-# Tortuga 2.6.1
+# ITSMito
 
-**Documentation:** browse the [Tortuga manual](docs/index.md) for installation,
-database preparation, usage, results and troubleshooting. The repository is
-configured for Read the Docs; follow the [account/project setup](docs/documentation.md)
-after merging the documentation update.
+<img src="docs/assets/itsmito-logo.png" alt="ITSMito circular and linear DNA logo" width="144">
+
+Recover nuclear ITS/rDNA loci and mitochondrial genomes from sequencing reads,
+then explore the sequences, annotations and assembly evidence in a portable report.
+
+**[Read the ITSMito documentation](https://itsmito.readthedocs.io/en/latest/)**
+for installation, database preparation, usage and results. The Markdown
+[manual](docs/index.md) is also available in this repository.
+
+ITSMito was formerly named Tortuga. Existing installations can keep their
+`Tortuga` directory: command names, configuration, cached reference indexes and
+results remain compatible. New installation examples use an `ITSMito` directory.
+The wrapper version remains 2.6.1; this documentation and branding update does
+not change analysis behavior. ITSME remains a separately maintained dependency.
 
 New: retained NOVOPlasty evidence, N/path audits, taxonomy agreement and explicit
 sequence-record provenance. ITS variants retain their original sequences and
 have separate alignments/IUPAC summaries. See
 [ASSEMBLY_EVIDENCE.md](ASSEMBLY_EVIDENCE.md) for interpretation and existing-run
-refresh commands. Use the companion ITSME 1.9.1 update to preserve distinct
+refresh commands. Use the companion ITSME 1.9.3 update to preserve distinct
 validated graph paths with the same taxonomy in new runs.
 
 Every sample has **ITSME/** and **MitoLooper/** results with explicit branch
@@ -79,20 +89,20 @@ MitoFinder for stage 4.
 
 ## Install
 
-Tortuga is the wrapper and reporting layer for **MitoLooper** (mitochondrial
+ITSMito is the wrapper and reporting layer for **MitoLooper** (mitochondrial
 recovery code in this repository) and **ITSME** (a separately maintained
 [repository](https://github.com/Middle-Author-Bioinformatics/ITSME)). Set up both
-code components through Tortuga:
+code components through ITSMito:
 
 ```bash
-git clone https://github.com/Middle-Author-Bioinformatics/Tortuga.git /home/ark/MAB/bin/Tortuga
-bash /home/ark/MAB/bin/Tortuga/install.sh
+git clone https://github.com/Middle-Author-Bioinformatics/ITSMito.git /home/ark/MAB/bin/ITSMito
+bash /home/ark/MAB/bin/ITSMito/install.sh
 ```
 
 The setup clones missing ITSME into `/home/ark/MAB/bin/ITSME`; an existing
 installation is reused. The controller discovers this sibling installation.
 For a deliberate fast-forward update of a clean ITSME Git checkout, use
-`bash /home/ark/MAB/bin/Tortuga/install.sh --update-itsme`.
+`bash /home/ark/MAB/bin/ITSMito/install.sh --update-itsme`.
 `--itsme-dir` supports a custom source location; use `--itsme-script` when running
 from that location. Setup does not overwrite local edits or reinstall existing
 Conda environments. The software/environment and database steps below still
@@ -108,7 +118,7 @@ The controller uses Python 3.10+ and Biopython. A separate orchestration environ
 avoids changing your working ITSME environment:
 
 ```bash
-cd /home/ark/MAB/bin/Tortuga
+cd /home/ark/MAB/bin/ITSMito
 mamba env create -f environment.yml
 conda activate mito_workflow
 ```
@@ -169,7 +179,7 @@ download list. `--keep-intermediates` preserves full native work.
 Rebuild an existing report without assembly or reannotation:
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/build_dashboard.sh \
+bash /home/ark/MAB/bin/ITSMito/build_dashboard.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy \
   --bold-metadata /home/ark/MAB/NOAA/BOLD/prepared_fixed/metadata.tsv
 ```
@@ -195,7 +205,7 @@ header, now including the supplied hierarchy.
 To explicitly repeat COI validation for existing candidates with the shorter cutoff:
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/annotate_existing.sh \
+bash /home/ark/MAB/bin/ITSMito/annotate_existing.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy \
   --recheck-bold --coi-min-bp 150
 ```
@@ -210,12 +220,12 @@ default; use a new output directory for changed run settings.
 The MITOS launcher now creates the `-o` directory before starting runmitos.py.
 This fixes `runmitos.py: error: no such directory .../output` in both new runs and
 saved-candidate annotation. For an existing run where BOLD completed but MITOS
-failed, merge the fix, update Tortuga and retry **annotation only**:
+failed, merge the fix, update ITSMito and retry **annotation only**:
 
 ```bash
-git -C /home/ark/MAB/bin/Tortuga pull --ff-only
+git -C /home/ark/MAB/bin/ITSMito pull --ff-only
 
-bash /home/ark/MAB/bin/Tortuga/annotate_existing.sh \
+bash /home/ark/MAB/bin/ITSMito/annotate_existing.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy
 ```
 
@@ -240,9 +250,9 @@ are retained in MitoLooper/.
 For your existing Belly results, after merging the PR:
 
 ```bash
-git -C /home/ark/MAB/bin/Tortuga pull --ff-only
+git -C /home/ark/MAB/bin/ITSMito pull --ff-only
 
-bash /home/ark/MAB/bin/Tortuga/annotate_existing.sh \
+bash /home/ark/MAB/bin/ITSMito/annotate_existing.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy \
   --recheck-bold
 ```
@@ -285,7 +295,7 @@ refreshes generate it automatically. No additional production libraries are need
 Build it for an existing run without rerunning analysis or cleanup:
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/build_dashboard.sh \
+bash /home/ark/MAB/bin/ITSMito/build_dashboard.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy
 ```
 
@@ -315,9 +325,9 @@ New runs create both tables automatically in combined and standalone ITSME mode.
 To update existing completed results after merging the PR:
 
 ```bash
-git -C /home/ark/MAB/bin/Tortuga pull --ff-only
+git -C /home/ark/MAB/bin/ITSMito pull --ff-only
 
-bash /home/ark/MAB/bin/Tortuga/refresh_reports.sh \
+bash /home/ark/MAB/bin/ITSMito/refresh_reports.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy
 ```
 
@@ -439,7 +449,7 @@ After filling the sample sheet and following [DATABASES.md](DATABASES.md), the
 mitochondrial-only command for the current Belly paths is:
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/mito_looper.sh \
+bash /home/ark/MAB/bin/ITSMito/mito_looper.sh \
     /home/ark/MAB/NOAA/CA_intertidal/raw_reads \
     --samples /home/ark/MAB/NOAA/CA_intertidal/CA_intertidal_samples_full_taxonomy.tsv \
     --genbank-dir /home/ark/MAB/NOAA/mitos_genbank \

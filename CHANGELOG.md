@@ -1,3 +1,13 @@
+# Documentation and branding - 2026-12-13
+
+- Use ITSMito as the project name in the README, manual, CLI descriptions and
+  portable report, with the published https://itsmito.readthedocs.io/en/latest/
+  documentation address and renamed GitHub repository links.
+- Replace the shore-crab logo with a simple circular-DNA/linear-helix mark in
+  the README, documentation, favicon and offline dashboard.
+- Preserve analysis behavior, software version 2.6.1, command names, existing
+  checkout directories and the legacy reference-index filename.
+
 # 2.6.1 - 2026-12-05
 
 - Fix the observed mtGrasp 1.1.8 absolute-output-path duplication by using a
