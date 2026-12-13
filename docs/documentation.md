@@ -1,23 +1,32 @@
-# Read the Docs setup
+# Read the Docs hosting
+
+The manual's address is **[itsmito.readthedocs.io](https://itsmito.readthedocs.io/en/latest/)**.
+The project name is **ITSMito**, and its GitHub source is
+**[Middle-Author-Bioinformatics/ITSMito](https://github.com/Middle-Author-Bioinformatics/ITSMito)**.
+The former project name was Tortuga; existing local checkout directories do not
+need to be renamed.
 
 This repository uses the same MkDocs **readthedocs** theme and build approach as
 MetaHopper. Navigation and search are built from Markdown. The website needs
 neither Conda analysis tools nor biological reference data.
 
-## Connect your account
+## Connect or reconnect your account
 
-After merging the documentation PR:
+For a new import or to reconnect an existing project to the renamed repository:
 
 1. Sign in at [Read the Docs](https://app.readthedocs.org/) with your GitHub account.
-2. Give its GitHub integration access to `Middle-Author-Bioinformatics/Tortuga`.
+2. Give its GitHub integration access to `Middle-Author-Bioinformatics/ITSMito`.
 3. Choose **Add project**, select that repository and continue.
 4. Use branch `main` and the root `.readthedocs.yaml` file; confirm that the file exists.
-5. Build `latest` and check the build log, navigation and search.
+5. Use the Read the Docs project slug `itsmito`, build `latest`, and check the
+   build log, navigation, branding and search.
 
-The configuration is ready for import; it does not create your hosting account
-or reserve a documentation URL. Once the project builds, add its actual URL to
-the repository homepage and README, and set `site_url` in `mkdocs.yml`.
-Subsequent builds follow the connected Git integration. See the official
+The README and `site_url` in `mkdocs.yml` point to the published ITSMito address.
+The root `.readthedocs.yaml` builds the manual with Python 3.12 and the pinned
+MkDocs dependencies. Merging documentation changes allows the connected Read
+the Docs project to rebuild `latest`; its build status is managed in the Read
+the Docs account. The repository configuration does not create accounts or
+change hosting permissions. See the official
 [project import guide](https://docs.readthedocs.com/platform/stable/intro/add-project.html)
 and [MkDocs deployment guide](https://docs.readthedocs.com/platform/stable/intro/mkdocs.html).
 

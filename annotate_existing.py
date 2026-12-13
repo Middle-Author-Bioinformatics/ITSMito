@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Annotate retained Tortuga candidates; optionally repeat BOLD validation, never assembly."""
+"""Annotate retained ITSMito candidates; optionally repeat BOLD validation, never assembly."""
 import argparse
 from datetime import datetime, timezone
 import fcntl
@@ -330,7 +330,7 @@ def main(argv=None):
     cli=parser.parse_args(argv)
     root=cli.run_dir.absolute()
     if root.is_symlink() or not root.is_dir():
-        parser.error('Not a regular Tortuga run directory')
+        parser.error('Not a regular ITSMito run directory')
     with (root/'.pipeline.lock').open('a') as lock:
         try:
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

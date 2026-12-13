@@ -1,13 +1,13 @@
 # Run an analysis
 
-Tortuga processes a directory of paired FASTQs sequentially. A sample sheet
+ITSMito processes a directory of paired FASTQs sequentially. A sample sheet
 supplies expected identity and optional taxonomy/reference overrides. Keep the
 expected identity independent of the reference chosen for assembly.
 
 ## Run both branches
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/pipeline_controller.sh \
+bash /home/ark/MAB/bin/ITSMito/pipeline_controller.sh \
   --pipeline both \
   -i /home/ark/MAB/NOAA/CA_intertidal/raw_reads \
   --samples /home/ark/MAB/NOAA/CA_intertidal/CA_intertidal_samples_full_taxonomy.tsv \
@@ -36,7 +36,7 @@ and settings; compaction limits which stages can be rerun from saved work.
 | `--pipeline itsme` | Paired-read directory and ITSME database; no mitochondrial resources |
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/pipeline_controller.sh \
+bash /home/ark/MAB/bin/ITSMito/pipeline_controller.sh \
   --pipeline itsme -i /home/ark/MAB/NOAA/CA_intertidal/raw_reads \
   --itsme-db /home/ark/databases/itsme_db --sensitivity 2 \
   -t 32 -m 200 -o /home/ark/MAB/NOAA/CA_intertidal/itsme_results_new
@@ -56,7 +56,7 @@ candidates before length; `--linear-ranking length` reverses that priority.
 
 ## Paired and single reads
 
-The current Tortuga interface discovers pairs and forwards original R1/R2 to
+The current ITSMito interface discovers pairs and forwards original R1/R2 to
 ITSME. It does not merge them or generate an additional unpaired stream.
 Standalone ITSME v2 accepts a required pair plus optional `-s` additional single
 reads (`-U` is an alias starting in 1.9.2). Single-read-only input is not supported.

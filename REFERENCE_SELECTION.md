@@ -76,13 +76,13 @@ reuses finalized outcomes; use a new output directory to change analysis setting
 Merge the PR, then run:
 
 ```bash
-git -C /home/ark/MAB/bin/Tortuga pull --ff-only
+git -C /home/ark/MAB/bin/ITSMito pull --ff-only
 ```
 
 See [CONTROLLER.md](CONTROLLER.md) for the full Belly command with both branches.
 Existing completed results can be standardized without reassembly:
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/compact_outputs.sh \
+bash /home/ark/MAB/bin/ITSMito/compact_outputs.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v205
 ```

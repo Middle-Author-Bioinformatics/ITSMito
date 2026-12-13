@@ -1,10 +1,13 @@
-site_name: Tortuga
+site_name: ITSMito
+site_url: https://itsmito.readthedocs.io/en/latest/
 site_description: Installation, databases, mitochondrial and ITS recovery, evidence and portable reports
-repo_url: https://github.com/Middle-Author-Bioinformatics/Tortuga
+repo_url: https://github.com/Middle-Author-Bioinformatics/ITSMito
 edit_uri: edit/main/docs/
 theme:
   name: readthedocs
-  favicon: assets/shore-crab.png
+  custom_dir: docs_theme
+  logo: assets/itsmito-logo.png
+  favicon: assets/itsmito-logo.png
 extra_css:
   - assets/branding.css
 plugins:

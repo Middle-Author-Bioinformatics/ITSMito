@@ -1,13 +1,15 @@
-# Tortuga
+# ITSMito
+
+<img src="assets/itsmito-logo.png" alt="ITSMito circular and linear DNA logo" width="144">
 
 Recover mitochondrial genomes and nuclear ITS/rDNA sequences, then explore the
 retained sequences, annotations and evidence in a portable HTML dashboard.
 
 | Component | Responsibility |
 | --- | --- |
-| Tortuga | Unified controller, reference choice, validation, cleanup and reporting |
-| MitoLooper | Sequential mitochondrial recovery code maintained inside Tortuga |
-| ITSME | Separate repository for targeted nuclear rDNA recovery, called by Tortuga |
+| ITSMito | Unified controller, reference choice, validation, cleanup and reporting |
+| MitoLooper | Sequential mitochondrial recovery code maintained inside ITSMito |
+| ITSME | Separate repository for targeted nuclear rDNA recovery, called by ITSMito |
 
 Start with [software installation](installation.md), then
 [database preparation](databases.md), then [run an analysis](usage.md).
@@ -21,3 +23,8 @@ a confirmed species identification or a complete biological genome.
 The [troubleshooting page](troubleshooting.md) records which reported installation
 issues have code fixes and which biological recovery questions still need data.
 The documentation website is built separately from the offline results dashboard.
+
+
+ITSMito was formerly called Tortuga. Existing checkout directories, command
+names, configuration and result formats remain compatible. ITSME continues to
+be maintained in its separate repository.

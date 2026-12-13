@@ -41,7 +41,7 @@ MISSING_NOTE = "Executable not found; inspect environment/package paths before i
 
 
 def default_itsme_script():
-    """Tortuga's setup installs ITSME beside the wrapper; keep the legacy fallback."""
+    """ITSMito's setup installs ITSME beside the wrapper; keep the legacy fallback."""
     sibling = Path(__file__).resolve().parent.parent/'ITSME/itsme.v2.sh'
     return sibling if sibling.is_file() else Path.home()/'bin/ITSME/itsme.v2.sh'
 

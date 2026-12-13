@@ -1,7 +1,7 @@
-/* Reuse Tortuga's existing shore-crab artwork and quiet sea-green palette. */
+/* ITSMito: circular mitochondrial DNA and linear nuclear DNA. */
 .wy-side-nav-search {background:#10221e;padding:20px 12px 16px;}
-.wy-side-nav-search > a, .wy-side-nav-search > a:hover {font-family:system-ui,sans-serif;font-size:32px;font-weight:650;color:#e7eee8;background:transparent;}
-.wy-side-nav-search > a::before {content:"";display:inline-block;width:44px;height:44px;margin-right:9px;vertical-align:middle;background:url("shore-crab.png") center/contain no-repeat;}
+.wy-side-nav-search > a, .wy-side-nav-search > a:hover {display:flex;align-items:center;justify-content:center;gap:10px;font-family:system-ui,sans-serif;font-size:32px;font-weight:650;color:#e7eee8;background:transparent;}
+.wy-side-nav-search > a img.logo {width:48px;height:48px;object-fit:contain;order:-1;padding:0;margin:0;border-radius:0;background:transparent;}
 .wy-side-nav-search input[type="text"] {border-color:#96cbb0;}
 .wy-nav-side {background:#10221e;}
 .wy-nav-top {background:#254c3f;}

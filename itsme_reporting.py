@@ -242,11 +242,11 @@ def refresh_itsme_reports(root):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_dir', type=Path, help='Existing Tortuga cohort directory; reporting only')
+    parser.add_argument('run_dir', type=Path, help='Existing ITSMito cohort directory; reporting only')
     args = parser.parse_args(argv)
     root = args.run_dir.absolute()
     if root.is_symlink() or not root.is_dir() or not any(root.glob('*/final/summary.json')):
-        parser.error('Not a Tortuga results directory with saved sample summaries')
+        parser.error('Not a ITSMito results directory with saved sample summaries')
     with (root/'.pipeline.lock').open('a') as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

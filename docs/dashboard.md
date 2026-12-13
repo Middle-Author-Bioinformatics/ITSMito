@@ -17,8 +17,8 @@ FASTA or its topology evidence. Rebuilding the report applies this correction
 without changing assemblies, annotations, circularity calls or retained graphs.
 
 Version 2.5.0 removes the match-confidence panel and displays the available
-observed COI hierarchy. A shore-crab mark replaces the generic icon and is
-embedded in the offline HTML. The collection count reports circular mitogenomes,
+observed COI hierarchy. Current reports embed the ITSMito circular-DNA and
+linear-helix logo in the offline HTML. The collection count reports circular mitogenomes,
 independently of the older taxonomy/completeness acceptance gates. Sample-list
 MITO/ITS dots use solid mint for circular/full-length, half-filled amber for
 unclosed/fragmented, hollow for no sequence, and red for failed branches without
@@ -40,7 +40,7 @@ named `-a`, `-b` are joined in their stated transcript order. Native parent boun
 remain in the embedded evidence and original GFF is preserved. Rebuilding the
 dashboard alone applies this coordinate-display correction.
 
-Tortuga writes **dashboard.html** in the cohort output directory. Open it directly
+ITSMito writes **dashboard.html** in the cohort output directory. Open it directly
 in a modern browser. All display data, CSS, JavaScript, gene maps and bounded graph
 previews are embedded: no server, account, CDN, internet access or browser plugins
 are needed. Original sequence, annotation, graph and table downloads use relative
@@ -100,12 +100,12 @@ search by sample/taxon, narrow-screen CSS and print styles are included.
 
 ## Build for your existing Belly run
 
-Merge the dashboard PR and update Tortuga:
+Merge the dashboard PR and update ITSMito:
 
 ```bash
-git -C /home/ark/MAB/bin/Tortuga pull --ff-only
+git -C /home/ark/MAB/bin/ITSMito pull --ff-only
 
-bash /home/ark/MAB/bin/Tortuga/build_dashboard.sh \
+bash /home/ark/MAB/bin/ITSMito/build_dashboard.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy
 ```
 
@@ -160,7 +160,7 @@ it does not load the full reference database into memory or rerun BLAST. An expl
 path can be supplied when the saved path is unavailable:
 
 ```bash
-bash /home/ark/MAB/bin/Tortuga/build_dashboard.sh \
+bash /home/ark/MAB/bin/ITSMito/build_dashboard.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy \
   --bold-metadata /home/ark/MAB/NOAA/BOLD/prepared_fixed/metadata.tsv
 ```
@@ -275,5 +275,4 @@ not required on TheBelly. For visual review, generate illustrative data with
 `tests/dashboard_fixture.py` and open the resulting report in a real browser.
 This environment blocked local browser rendering; the initial release was checked
 through data and DOM tests, not a completed visual browser review.
-
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export concise Tortuga deliverables and remove owned, disposable stage files."""
+"""Export concise ITSMito deliverables and remove owned, disposable stage files."""
 from __future__ import annotations
 
 import argparse
@@ -304,7 +304,7 @@ def standardize_layout(root):
 def compact_sample(root,remove=True,dry_run=False):
     root=Path(root).absolute()
     if root.is_symlink() or not (root/"run_config.json").is_file() or not (root/"final/summary.json").is_file():
-        raise ValueError(f"Not a completed Tortuga sample: {root}")
+        raise ValueError(f"Not a completed ITSMito sample: {root}")
     final=root/"final"
     for directory in [final,root/"logs",root/"qc",root/"candidates"]:
         if directory.is_symlink():
@@ -556,13 +556,13 @@ def compact_run(root,dry_run=False):
     if not root.exists():
         raise ValueError(f"Output directory does not exist: {root}")
     if root.is_symlink() or not root.is_dir():
-        raise ValueError(f"Not a regular Tortuga output directory: {root}")
+        raise ValueError(f"Not a regular ITSMito output directory: {root}")
     marker=root/"last_invocation.json"
     fallback=root/"unresolved_references_itsme"
     children=sample_directories(root)
     fallback_children=sample_directories(fallback) if fallback.is_dir() and not fallback.is_symlink() else []
     if not marker.is_file() and not children and not fallback_children:
-        raise ValueError(f"Not a recognized Tortuga output directory: {root}")
+        raise ValueError(f"Not a recognized ITSMito output directory: {root}")
     reports=[]
     with (root/".pipeline.lock").open("a") as lock:
         try:
@@ -624,7 +624,7 @@ def compact_run(root,dry_run=False):
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run_dir",type=Path,help="Tortuga cohort output directory; finished samples only, while the controller is inactive")
+    parser.add_argument("run_dir",type=Path,help="ITSMito cohort output directory; finished samples only, while the controller is inactive")
     parser.add_argument("--dry-run",action="store_true",help="Show estimated cleanup without exporting or deleting")
     args=parser.parse_args(argv)
     compact_run(args.run_dir,args.dry_run)

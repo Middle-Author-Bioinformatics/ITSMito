@@ -4,7 +4,7 @@
 
 The mtGrasp 1.1.8 failure log shows its subsampling helper prepending the current
 directory to an already absolute `out_dir`. Its Snakefile also uses `out_dir`
-as a library wildcard, embedding that absolute path in output names. Tortuga
+as a library wildcard, embedding that absolute path in output names. ITSMito
 now passes `-o output` from the isolated attempt directory while retaining
 absolute read/reference inputs. Versioned final names such as
 `*.final-mtgrasp_v1.1.8-assembly.fa` are also detected and retained. The MITOS
@@ -94,10 +94,10 @@ qualified for reporting.
 
 Use the accompanying ITSME 1.9.1 `itsme.v2.sh` update to preserve distinct validated
 graph sequences with the same taxonomy. Earlier ITSME versions selected the
-longest path per resolved taxonomy; Tortuga cannot restore cleaned alternatives
+longest path per resolved taxonomy; ITSMito cannot restore cleaned alternatives
 from that output. Native contigs and reconstructed loci remain unchanged.
 
-At report refresh, Tortuga extracts the ITS1–5.8S–ITS2 cassette for each eligible
+At report refresh, ITSMito extracts the ITS1–5.8S–ITS2 cassette for each eligible
 taxonomically passing record. It groups records with identical observed lineage
 and at least 99% global pairwise identity, with every member passing against
 every other member. Obvious length differences are screened before alignment.
@@ -119,13 +119,13 @@ assembly-sequence summary, not read-based phasing or variant-frequency calling.
 ## Refresh an existing completed run
 
 ```bash
-git -C /home/ark/MAB/bin/Tortuga pull --ff-only
+git -C /home/ark/MAB/bin/ITSMito pull --ff-only
 git -C /home/ark/MAB/bin/ITSME pull --ff-only
 
-bash /home/ark/MAB/bin/Tortuga/refresh_reports.sh \
+bash /home/ark/MAB/bin/ITSMito/refresh_reports.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v250_circle_test
 
-bash /home/ark/MAB/bin/Tortuga/build_dashboard.sh \
+bash /home/ark/MAB/bin/ITSMito/build_dashboard.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v250_circle_test \
   --bold-metadata /home/ark/MAB/NOAA/BOLD/prepared_fixed/metadata.tsv
 ```
