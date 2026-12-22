@@ -1,6 +1,6 @@
 # Documentation and branding - 2026-12-13
 
-- Use ITSMito as the project name in the README, manual, CLI descriptions and
+- Use MITSscan as the project name in the README, manual, CLI descriptions and
   portable report, with the published https://itsmito.readthedocs.io/en/latest/
   documentation address and renamed GitHub repository links.
 - Replace the shore-crab logo with a simple circular-DNA/linear-helix mark in

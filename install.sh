@@ -2,6 +2,8 @@
 # Bootstrap ITSMito's separately maintained ITS pipeline; reuse existing software.
 set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+MITOMINE_DIR="${MITOMINE_DIR:-$(dirname -- "$SCRIPT_DIR")/MitoMine}"
+MITOMINE_URL="${MITOMINE_URL:-https://github.com/Middle-Author-Bioinformatics/MitoMine.git}"
 ITSME_DIR="$(dirname -- "$SCRIPT_DIR")/ITSME"
 ITSME_URL="https://github.com/Middle-Author-Bioinformatics/ITSME.git"
 UPDATE_ITSME=false
@@ -14,7 +16,7 @@ while [[ $# -gt 0 ]]; do
         --update-itsme) UPDATE_ITSME=true; shift ;;
         -h|--help)
             echo "Usage: bash install.sh [--itsme-dir PATH] [--update-itsme]"
-            echo "Clones missing ITSME beside ITSMito; existing installations are reused."
+            echo "Clones missing ITSME and MitoMine beside MITSscan; existing installations are reused."
             echo "--update-itsme requests a fast-forward update of a clean Git checkout."
             echo "Conda software and databases follow README.md and DATABASES.md."
             exit 0 ;;
@@ -38,7 +40,16 @@ else
 fi
 [[ -f "$ITSME_DIR/itsme.v2.sh" ]] || { echo "ERROR: ITSME entry point missing" >&2; exit 1; }
 ITSME_DIR="$(cd -- "$ITSME_DIR" && pwd)"
-echo "ITSMito wrapper: $SCRIPT_DIR"
+if [[ -f "$MITOMINE_DIR/mitomine_engine.py" ]]; then
+    echo "Reusing MitoMine: $MITOMINE_DIR"
+elif [[ -e "$MITOMINE_DIR" || -L "$MITOMINE_DIR" ]]; then
+    echo "ERROR: Existing MitoMine path has no engine; nothing overwritten" >&2
+    exit 1
+else
+    git clone -- "$MITOMINE_URL" "$MITOMINE_DIR"
+fi
+[[ -f "$MITOMINE_DIR/mitomine_engine.py" ]] || { echo "Missing MitoMine engine" >&2; exit 1; }
+echo "MITSscan controller: $SCRIPT_DIR"
 echo "ITSME pipeline: $ITSME_DIR/itsme.v2.sh"
 if [[ -e "$ITSME_DIR/.git" ]]; then git -C "$ITSME_DIR" rev-parse HEAD; fi
 echo "Reuse existing Conda environments, or install software as described in README.md."

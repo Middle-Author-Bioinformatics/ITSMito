@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an offline ITSMito dashboard beside the saved cohort results."""
+"""Build an offline MITSscan dashboard beside the saved cohort results."""
 from __future__ import annotations
 
 import argparse
@@ -470,7 +470,7 @@ def build_data(root, title=None, bold_metadata=None, export_graphs=False):
             config = read_json(sample/'run_config.json', samples[-1]['warnings'])
             metadata_sources.append(bold_metadata or config.get('options', {}).get('bold_metadata'))
     if not samples:
-        raise ValueError('No saved ITSMito sample summaries found in this directory')
+        raise ValueError('No saved MITSscan sample summaries found in this directory')
     resolve_coi_names(samples, metadata_sources)
     from graph_evidence import report_graphs, source_graph_files
     for sample in samples:
@@ -532,7 +532,7 @@ def write_dashboard(root, title=None, bold_metadata=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_dir', type=Path, help='Completed ITSMito results directory')
+    parser.add_argument('run_dir', type=Path, help='Completed MITSscan results directory')
     parser.add_argument('--title', help='Display title; defaults to the results directory name')
     parser.add_argument('--bold-metadata', type=Path, help='BOLD metadata TSV; defaults to the saved run configuration')
     args = parser.parse_args(argv)

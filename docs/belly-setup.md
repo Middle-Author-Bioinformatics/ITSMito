@@ -7,9 +7,9 @@ For the new unified entry point, use `pipeline_controller.sh` with
 Use the existing installations. No environment creation, manual activation, or
 config-generation step is needed for normal execution.
 
-New checkout examples use `/home/ark/MAB/bin/ITSMito`. If your existing checkout
+New checkout examples use `/home/ark/MAB/bin/MITSscan`. If your existing checkout
 is `/home/ark/MAB/bin/Tortuga`, keep using that path; renaming the directory is
-not required. The GitHub project and documentation are now named ITSMito.
+not required. The GitHub project and documentation are now named MITSscan.
 
 For a new installation, follow **[Download and prepare the databases](databases.md)**
 before running. It includes download sources, preparation commands and the exact
@@ -17,22 +17,22 @@ resource paths used below. Skip steps for databases already prepared on TheBelly
 
 ## Run
 
-ITSMito wraps both branches. ITSME remains in its own Git repository, and can now
-be fetched or updated through ITSMito's setup command:
+MITSscan wraps both branches. ITSME remains in its own Git repository, and can now
+be fetched or updated through MITSscan's setup command:
 
 ```bash
-git -C /home/ark/MAB/bin/ITSMito pull --ff-only
-bash /home/ark/MAB/bin/ITSMito/install.sh --update-itsme
+git -C /home/ark/MAB/bin/MITSscan pull --ff-only
+bash /home/ark/MAB/bin/MITSscan/install.sh --update-itsme
 ```
 
 This reuses the existing Conda environments and databases. It clones ITSME if
 missing, otherwise fast-forwards a clean ITSME checkout. It refuses local edits
 or unrelated destination directories. Run the same unified controller below.
 
-From the cloned ITSMito repository, run from `base`:
+From the cloned MITSscan repository, run from `base`:
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/pipeline_controller.sh \
+bash /home/ark/MAB/bin/MITSscan/pipeline_controller.sh \
     --pipeline both \
     -i /home/ark/MAB/NOAA/CA_intertidal/raw_reads \
     --samples /home/ark/MAB/NOAA/CA_intertidal/CA_intertidal_samples_full_taxonomy.tsv \

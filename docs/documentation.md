@@ -1,8 +1,8 @@
 # Read the Docs hosting
 
 The manual's address is **[itsmito.readthedocs.io](https://itsmito.readthedocs.io/en/latest/)**.
-The project name is **ITSMito**, and its GitHub source is
-**[Middle-Author-Bioinformatics/ITSMito](https://github.com/Middle-Author-Bioinformatics/ITSMito)**.
+The project name is **MITSscan**, and its GitHub source is
+**[Middle-Author-Bioinformatics/MITSscan](https://github.com/Middle-Author-Bioinformatics/MITSscan)**.
 The former project name was Tortuga; existing local checkout directories do not
 need to be renamed.
 
@@ -15,13 +15,13 @@ neither Conda analysis tools nor biological reference data.
 For a new import or to reconnect an existing project to the renamed repository:
 
 1. Sign in at [Read the Docs](https://app.readthedocs.org/) with your GitHub account.
-2. Give its GitHub integration access to `Middle-Author-Bioinformatics/ITSMito`.
+2. Give its GitHub integration access to `Middle-Author-Bioinformatics/MITSscan`.
 3. Choose **Add project**, select that repository and continue.
 4. Use branch `main` and the root `.readthedocs.yaml` file; confirm that the file exists.
 5. Use the Read the Docs project slug `itsmito`, build `latest`, and check the
    build log, navigation, branding and search.
 
-The README and `site_url` in `mkdocs.yml` point to the published ITSMito address.
+The README and `site_url` in `mkdocs.yml` point to the published MITSscan address.
 The root `.readthedocs.yaml` builds the manual with Python 3.12 and the pinned
 MkDocs dependencies. Merging documentation changes allows the connected Read
 the Docs project to rebuild `latest`; its build status is managed in the Read

@@ -14,10 +14,10 @@ unless the candidate passed the original acceptance policy; the policy itself
 is unchanged. A known genetic code remains required. `accepted` and `none` are
 explicit annotation-policy alternatives.
 
-For an existing inactive run, after updating ITSMito:
+For an existing inactive run, after updating MITSscan:
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/annotate_existing.sh \
+bash /home/ark/MAB/bin/MITSscan/annotate_existing.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy \
   --recheck-bold
 ```
@@ -48,10 +48,10 @@ file downloads. It works by opening the file directly; move the whole result
 folder to preserve downloads. New completed runs, report refresh and compaction
 build it automatically.
 
-For existing output, after merging the PR and pulling ITSMito:
+For existing output, after merging the PR and pulling MITSscan:
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/build_dashboard.sh \
+bash /home/ark/MAB/bin/MITSscan/build_dashboard.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy
 ```
 
@@ -66,12 +66,12 @@ and `itsme_reporting_status`. `cohort_its_loci.csv` gives one row per reported
 complete locus, with individual region lengths and the full consensus lineage.
 Taxonomy comes from ITSME evidence; expected target names are not predictions.
 
-Existing completed results need only a reporting refresh, after updating ITSMito:
+Existing completed results need only a reporting refresh, after updating MITSscan:
 
 ```bash
-git -C /home/ark/MAB/bin/ITSMito pull --ff-only
+git -C /home/ark/MAB/bin/MITSscan pull --ff-only
 
-bash /home/ark/MAB/bin/ITSMito/refresh_reports.sh \
+bash /home/ark/MAB/bin/MITSscan/refresh_reports.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v210_hierarchy
 ```
 
@@ -124,17 +124,17 @@ retained deliverables cause reuse to fail instead of silently reporting success.
 
 ### Shrink an existing completed run without rerunning analyses
 
-After updating the ITSMito files, run this on TheBelly for the output directory
+After updating the MITSscan files, run this on TheBelly for the output directory
 shown in your earlier command:
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/compact_outputs.sh \
+bash /home/ark/MAB/bin/MITSscan/compact_outputs.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v205
 ```
 
 An optional preview uses the same command with `--dry-run`. Specify the actual
 output directory if your run used a different name. This also supports older
-ITSMito output versions; no new pipeline run is needed. A missing batch-level
+MITSscan output versions; no new pipeline run is needed. A missing batch-level
 `last_invocation.json` no longer blocks cleanup of individual finished samples.
 Only sample directories with a fresh terminal `final/summary.json` are compacted;
 unfinished, unstarted, planned and stale-summary samples are skipped. The shared
@@ -260,13 +260,13 @@ reference-independent recovery instead of guessing. See REFERENCE_SELECTION.md.
 Merge the PR, then update the existing Belly checkout:
 
 ```bash
-git -C /home/ark/MAB/bin/ITSMito pull --ff-only
+git -C /home/ark/MAB/bin/MITSscan pull --ff-only
 ```
 
 Run both branches from scratch into a new output directory:
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/pipeline_controller.sh \
+bash /home/ark/MAB/bin/MITSscan/pipeline_controller.sh \
   --pipeline both \
   -i /home/ark/MAB/NOAA/CA_intertidal/raw_reads \
   --samples /home/ark/MAB/NOAA/CA_intertidal/CA_intertidal_samples_full_taxonomy.tsv \

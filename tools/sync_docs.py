@@ -20,7 +20,7 @@ def render(source):
         elif path == 'README.md':
             destination = 'index.md'
         elif not (path.startswith(('https:','http:','mailto:','#')) or not path):
-            destination = 'https://github.com/Middle-Author-Bioinformatics/ITSMito/blob/main/'+destination
+            destination = 'https://github.com/Middle-Author-Bioinformatics/MITSscan/blob/main/'+destination
         return '['+label+']('+destination+')'
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',link,text)
 

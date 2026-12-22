@@ -1,7 +1,7 @@
-site_name: ITSMito
+site_name: MITSscan
 site_url: https://itsmito.readthedocs.io/en/latest/
 site_description: Installation, databases, mitochondrial and ITS recovery, evidence and portable reports
-repo_url: https://github.com/Middle-Author-Bioinformatics/ITSMito
+repo_url: https://github.com/Middle-Author-Bioinformatics/MITSscan
 edit_uri: edit/main/docs/
 theme:
   name: readthedocs
