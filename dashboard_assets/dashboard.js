@@ -331,7 +331,7 @@ function compare() {
   $('comparison').showModal();
 }
 $('report-title').textContent = report.title;
-document.title = report.title+' · ITSMito';
+document.title = report.title+' · MITSscan';
 $('cohort-counts').textContent = `${report.samples.length} samples · ${report.samples.filter(sample => sample.mito.sequence && sample.mito.circular).length} circular mito · ${report.samples.filter(sample => sample.its.count > 0).length} with ITS`;
 $('built').textContent = 'Built '+report.built.slice(0, 10)+' · UTC';
 $('cohort-files').append(...report.files.slice(0, 2).map(file => link(file, file.name === 'cohort_summary.csv' ? 'Cohort CSV ↓' : 'ITS loci CSV ↓')));

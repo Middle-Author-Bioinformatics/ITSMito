@@ -3,10 +3,10 @@
 ## Update the report from retained results
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/refresh_reports.sh \
+bash /home/ark/MAB/bin/MITSscan/refresh_reports.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v250_circle_test
 
-bash /home/ark/MAB/bin/ITSMito/build_dashboard.sh \
+bash /home/ark/MAB/bin/MITSscan/build_dashboard.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v250_circle_test \
   --bold-metadata /home/ark/MAB/NOAA/BOLD/prepared_fixed/metadata.tsv
 ```
@@ -19,7 +19,7 @@ the report so relative download links keep working.
 ## Annotate saved mitochondrial candidates
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/annotate_existing.sh \
+bash /home/ark/MAB/bin/MITSscan/annotate_existing.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v250_circle_test
 ```
 
@@ -35,7 +35,7 @@ or benchmarking; a later HTML rebuild cannot restore deleted source graphs,
 discarded graph paths or an extended log that was never generated.
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/compact_outputs.sh \
+bash /home/ark/MAB/bin/MITSscan/compact_outputs.sh \
   /home/ark/MAB/NOAA/CA_intertidal/both_results_v250_circle_test
 ```
 

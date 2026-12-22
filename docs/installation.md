@@ -5,25 +5,25 @@ another machine. Software and databases are separate setup steps.
 
 The project was previously named Tortuga. Existing clones do not need to move:
 if yours is still `/home/ark/MAB/bin/Tortuga`, use that path in the commands below
-instead of `/home/ark/MAB/bin/ITSMito`. The new GitHub repository is
-[Middle-Author-Bioinformatics/ITSMito](https://github.com/Middle-Author-Bioinformatics/ITSMito).
+instead of `/home/ark/MAB/bin/MITSscan`. The new GitHub repository is
+[Middle-Author-Bioinformatics/MITSscan](https://github.com/Middle-Author-Bioinformatics/MITSscan).
 
-## 1. Fetch ITSMito and ITSME
+## 1. Fetch MITSscan and ITSME
 
 ```bash
-git clone https://github.com/Middle-Author-Bioinformatics/ITSMito.git /home/ark/MAB/bin/ITSMito
-bash /home/ark/MAB/bin/ITSMito/install.sh
+git clone https://github.com/Middle-Author-Bioinformatics/MITSscan.git /home/ark/MAB/bin/MITSscan
+bash /home/ark/MAB/bin/MITSscan/install.sh
 ```
 
-The installer clones missing ITSME into `/home/ark/MAB/bin/ITSME`. It reuses an
+The installer clones MitoMine alongside MITSscan and missing ITSME into `/home/ark/MAB/bin/ITSME`. It reuses an
 existing source checkout. Installing Conda packages alone does not fetch the
 ITSME scripts. Commands use `bash`; no `chmod` step is required.
 
 For existing clean Git installations:
 
 ```bash
-git -C /home/ark/MAB/bin/ITSMito pull --ff-only
-bash /home/ark/MAB/bin/ITSMito/install.sh --update-itsme
+git -C /home/ark/MAB/bin/MITSscan pull --ff-only
+bash /home/ark/MAB/bin/MITSscan/install.sh --update-itsme
 ```
 
 The update refuses tracked local edits. `--itsme-dir` selects another source
@@ -53,14 +53,14 @@ mamba create -y -n mito-mitos2 -c conda-forge -c bioconda 'mitos>=2'
 
 NOVOPlasty needs its Perl entry point and MitoFinder needs a working native or
 container installation. An explicit command configuration can point to these.
-See the [software configuration example](https://github.com/Middle-Author-Bioinformatics/ITSMito/blob/main/config.example.json).
+See the [software configuration example](https://github.com/Middle-Author-Bioinformatics/MITSscan/blob/main/config.example.json).
 The controller checks existing prefixes; it does not merge environments or
 silently switch to another installation after a selected program fails.
 
 ## 3. Verify and prepare databases
 
 ```bash
-bash /home/ark/MAB/bin/ITSMito/pipeline_controller.sh --version
+bash /home/ark/MAB/bin/MITSscan/pipeline_controller.sh --version
 bash /home/ark/MAB/bin/ITSME/itsme.v2.sh --version
 ```
 
@@ -69,9 +69,9 @@ To probe tool entry points from the Belly controller environment:
 ```bash
 /home/ark/miniconda3/bin/conda run --no-capture-output \
   -p /home/ark/miniconda3/envs/itsme \
-  python /home/ark/MAB/bin/ITSMito/check_tools.py --branch full \
+  python /home/ark/MAB/bin/MITSscan/check_tools.py --branch full \
   --itsme-script /home/ark/MAB/bin/ITSME/itsme.v2.sh \
-  -o /home/ark/MAB/bin/ITSMito/tool_checks.json
+  -o /home/ark/MAB/bin/MITSscan/tool_checks.json
 ```
 
 A help probe checks launchability. It does not verify successful assembly or

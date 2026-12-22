@@ -5,22 +5,22 @@ itself establish successful recovery on a client's dataset.
 
 | Reported issue | Current status |
 | --- | --- |
-| Installing tool packages did not install ITSME scripts; `chmod` failed | ITSMito setup fetches the separate ITSME repository. Standalone instructions now clone source first and use `bash`. |
+| Installing tool packages did not install ITSME scripts; `chmod` failed | MITSscan setup fetches the separate ITSME repository. Standalone instructions now clone source first and use `bash`. |
 | `update_blastdb.pl` versus `update_blastdb` | Fixed in ITSME database helper 1.1.0: detect either installed executable. |
 | Unsupported `--blastdb_version` and thread flag | Helper 1.1.0 omits the version flag and detects `num_threads` or `num_cores` from help; otherwise uses the downloader's default. |
 | Galaxy seed downloads fail over HTTPS | Helper 1.1.0 tries the public HTTP endpoint if HTTPS fails and rejects a non-FASTA response. Actual network availability still depends on the host. |
-| Paired plus single reads | ITSME supports an additional `-s` stream; 1.9.2 adds `-U` as an alias. ITSMito currently forwards original pairs without merging, so it does not create this extra stream. |
+| Paired plus single reads | ITSME supports an additional `-s` stream; 1.9.2 adds `-U` as an alias. MITSscan currently forwards original pairs without merging, so it does not create this extra stream. |
 | Sea-star inward recruitment rejected | Not demonstrated resolved. V2 adds guarded bridge rescue, but a dataset rerun and inspection are still needed. |
 | ITSx cannot find a 5.8S boundary | Not diagnosed from the provided log; needs the candidate sequence and ITSx output. |
 | Many overlapping assembly contigs | Not evidence of distinct ITS haplotypes. V2 validates graph reconstructions and retains different sequences; inspect source/path and variant reports. |
-| mtGrasp duplicated output paths | ITSMito 2.6.1 uses a relative output name inside an isolated attempt and detects versioned final FASTAs. A real-tool Belly rerun is still needed. |
+| mtGrasp duplicated output paths | MITSscan 2.6.1 uses a relative output name inside an isolated attempt and detects versioned final FASTAs. A real-tool Belly rerun is still needed. |
 
 The database-helper and standalone instructions require updating ITSME as well
-as ITSMito. Check `bash /home/ark/MAB/bin/ITSME/setup_db.sh --version` for 1.1.0.
+as MITSscan. Check `bash /home/ark/MAB/bin/ITSME/setup_db.sh --version` for 1.1.0.
 
 ## Sea-star recovery: what the supplied log establishes
 
-The command used `itsme.sh` (the older 1.8 entry point), whereas ITSMito uses
+The command used `itsme.sh` (the older 1.8 entry point), whereas MITSscan uses
 `itsme.v2.sh`. The log reports 144.8-fold new-read growth against a 3-fold guard,
 and roughly 2.86 million proposed outward templates against a 25,000 limit.
 Those proposed extensions were rejected; accepted seed reads still proceeded

@@ -73,6 +73,7 @@ def test_installer_fetches_separate_itsme_and_reuses_local_changes(tmp_path):
     root = tmp_path/'code with spaces'/'Tortuga'; root.mkdir(parents=True)
     installer = put(root/'install.sh',(Path(__file__).resolve().parents[1]/'install.sh').read_text())
     run = lambda *extra: subprocess.run(['bash',str(installer),'--itsme-url',str(origin),*extra],text=True,capture_output=True)
+    put(root.parent/'MitoMine/mitomine_engine.py', '# local engine')
     first = run(); assert first.returncode == 0, first.stderr
     dependency = root.parent/'ITSME/itsme.v2.sh'
     assert dependency.is_file()
