@@ -202,6 +202,21 @@ def refresh_itsme_reports(root):
             content = read_json(mito)
             content.update(cells)
             atomic_json(mito, content)
+        # Machine-readable branch outcomes accompany the historical paths.
+        for folder, name in (("ITSME", "ITSME"), ("MitoLooper", "MitoMine")):
+            branch = sample / folder
+            status = branch / "status.json"
+            if branch.is_symlink() or not status.is_file() or status.is_symlink():
+                continue
+            metrics = cells if name == "ITSME" else {
+                field: summary.get(field) for field in (
+                    "winning_method", "best_method", "best_length_bp", "circular",
+                    "target_status", "genes_recovered", "genes_expected", "n_bp",
+                    "annotation_status", "accepted_by_policy")}
+            atomic_json(branch / "results.json", {
+                "schema_version": 1, "pipeline": name, "sample": sample.name,
+                "execution": read_json(status), "metrics": metrics,
+                "summary": "../final/summary.json"})
         summaries[summary.get('sample', sample.name)] = summary
         updates[summary.get('sample', sample.name)] = cells
         loci.extend(details)
@@ -229,14 +244,6 @@ def refresh_itsme_reports(root):
         for row in content.get('results', []):
             row.update(updates.get(row.get('sample'), {}))
         atomic_json(invocation, content)
-    # The dashboard only reads saved evidence; report generation must never rerun analysis.
-    if updates:
-        from build_dashboard import write_dashboard
-        try:
-            write_dashboard(root)
-        except (OSError, ValueError, TypeError, csv.Error) as error:
-            import sys
-            print(f"WARNING: Dashboard could not be generated: {error}", file=sys.stderr)
     return len(updates), len(loci)
 
 

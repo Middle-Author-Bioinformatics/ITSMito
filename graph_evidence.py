@@ -110,7 +110,7 @@ def source_graph_files(sample, root, branch, method=''):
     Include sources attributed to the winning method and unattributed retained
     graphs. Never imply that an unmapped source reconstructs the final sequence.
     """
-    from build_dashboard import relative_file
+    from sample_evidence import relative_file
     files = []
     methods = ('getorganelle', 'novoplasty', 'mitofinder', 'mtgrasp', 'wgs')
     wanted = re.sub(r'[^a-z0-9]', '', method.lower())
@@ -241,7 +241,7 @@ def source_bin(source):
 
 def report_graphs(sample, root, data, write=False):
     """Only graphs with explicit path provenance or an exact selected-sequence placement."""
-    from build_dashboard import first, relative_file, layout_graph
+    from sample_evidence import first, relative_file, layout_graph
     from itsme_reporting import first_file
     results = {'ITSME': [], 'MitoLooper': []}
     mapping = table(first_file(sample, ['locus_nodes.tsv', 'locus_source_map.tsv']))

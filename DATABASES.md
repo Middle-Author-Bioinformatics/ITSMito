@@ -1,88 +1,8 @@
-# Download and prepare the databases
-
-Run these setup steps once, after installing the software. Reuse databases that
-are already prepared; the existing Belly paths below can be used directly.
-Commands use full paths for TheBelly. On another host, substitute your own paths
-and Conda environment prefixes.
-
-The download commands use `curl`, `wget`, `tar`, `bzip2` support and `md5sum`.
-The GenBank preparation step uses Biopython from the controller environment.
-
-## What each pipeline needs
-
-| Resource | Used by | Controller argument |
-| --- | --- | --- |
-| ITSME SILVA seeds, NCBI rRNA/ITS BLAST databases and taxonomy | `itsme` and `both` | `--itsme-db /home/ark/databases/itsme_db` |
-| Annotated mitochondrial GenBank records | Reference selection, NOVOPlasty seeds, MitoFinder, mtGrasp and reference-gene screening | `--genbank-dir /home/ark/MAB/NOAA/mitos_genbank` |
-| GetOrganelle `animal_mt` seed and label databases | GetOrganelle, including recovery without a suitable custom reference | Installed with GetOrganelle's configuration command |
-| MITOS reference models | Mitochondrial annotation | `--mitos-refdir /home/ark/MAB/NOAA/mitos_data --mitos-refseqver refseq89m` |
-| BOLD COI FASTA and matching taxonomy TSV | COI target checking and reference-match reporting | `--bold-fasta .../coi.fasta --bold-metadata .../metadata.tsv` |
-
-`--pipeline itsme` needs only the ITSME databases. `mitolooper` needs the
-mitochondrial resources; `both` needs both sets. Without an eligible custom
-GenBank reference, ITSMito can start with GetOrganelle's installed `animal_mt`
-resources. MITOS still requires its models and a known mitochondrial genetic code.
-
-The mitochondrial GenBank collection, MITOS models and BOLD library are separate
-resources. Nucleotide/protein FASTAs alone do not replace annotated GenBank files.
-The `itsme2_db` and `itsme2_silva138_2` layouts are not replacements for the
-`--itsme-db` layout used by the ITSME shell pipeline.
-
-## 1. ITSME databases
-
-Use the setup helper in the separately installed
-[ITSME repository](https://github.com/Middle-Author-Bioinformatics/ITSME).
-If that repository is not installed yet:
-
-```bash
-git clone https://github.com/Middle-Author-Bioinformatics/ITSME.git \
-  /home/ark/MAB/bin/ITSME
-```
-
-Download and prepare the databases from the environment containing BLAST+:
-
-```bash
-/home/ark/miniconda3/bin/conda run --no-capture-output \
-  -p /home/ark/miniconda3/envs/itsme \
-  bash /home/ark/MAB/bin/ITSME/setup_db.sh \
-  --db-dir /home/ark/databases/itsme_db \
-  --threads 8
-```
-
-The helper downloads the SILVA eukaryotic 18S/28S seed FASTAs, NCBI
-`SSU_eukaryote_rRNA`, `ITS_eukaryote_sequences`, `LSU_eukaryote_rRNA`, `taxdb`,
-and the NCBI taxonomy dump. It extracts the BLAST databases and taxonomy files.
-BLAST+'s `update_blastdb.pl` or `update_blastdb` must be available in this
-environment. Use ITSME database helper 1.1.0 or newer: it detects the executable
-and supported thread option, omits the unsupported `--blastdb_version` switch,
-and tries the public HTTP Galaxy seed endpoint if HTTPS fails. Non-FASTA seed
-responses are rejected. Update the ITSME checkout before retrying an older helper.
-Existing seed
-files are reused unless `--force` is requested; the NCBI downloader checks its
-database files for updates.
-
-Expected layout:
-
-```text
-/home/ark/databases/itsme_db/
-  silva-euk-18s-id95.fasta
-  silva-euk-28s-id98.fasta
-  NCBI_rRNA_BLAST/
-    SSU_eukaryote_rRNA.*
-    ITS_eukaryote_sequences.*
-    LSU_eukaryote_rRNA.*
-    taxdb.*
-  taxdump/
-    nodes.dmp
-    names.dmp
-    merged.dmp
-```
-
-No separate manual `makeblastdb` step is needed for these downloaded databases.
+# MitoMine databases
 
 ## 2. GetOrganelle animal mitochondrial databases
 
-Install the seed and label databases in the GetOrganelle environment ITSMito will
+Install the seed and label databases in the GetOrganelle environment MitoMine will
 use. On TheBelly, `getorganelle` is checked before `mito-getorganelle`:
 
 ```bash
@@ -91,10 +11,10 @@ use. On TheBelly, `getorganelle` is checked before `mito-getorganelle`:
   get_organelle_config.py --add animal_mt
 ```
 
-Run setup as the same user that runs ITSMito. GetOrganelle uses its per-user
+Run setup as the same user that runs MitoMine. GetOrganelle uses its per-user
 configuration directory by default; a configured `GETORG_PATH` changes that
 location and must be the same during setup and execution. GetOrganelle's helper
-downloads and initializes its resources; ITSMito does not build these itself.
+downloads and initializes its resources; MitoMine does not build these itself.
 For download problems, use the upstream
 [local-file initialization instructions](https://github.com/Kinggerm/GetOrganelleDB).
 
@@ -149,7 +69,7 @@ The download pattern includes all numbered genomic GenBank volumes, without
 downloading the separate protein/FASTA releases. Save the download date and release
 information with your database records; this NCBI directory is updated over time.
 
-ITSMito expects **one annotated genome per file**. Split the downloaded volumes
+MitoMine expects **one annotated genome per file**. Split the downloaded volumes
 and retain animal records using Biopython from the existing controller environment:
 
 ```bash
@@ -189,7 +109,7 @@ This preserves the annotations; renaming a FASTA to `.gb` would not. Existing
 accession files are left in place. For a clean later release, prepare a new
 database directory instead of mixing reference snapshots.
 
-At first execution, ITSMito creates `tortuga_reference_index.sqlite` automatically
+At first execution, MitoMine creates `tortuga_reference_index.sqlite` automatically
 and caches unchanged records. It filters records for animal mitochondrial
 annotation, usable CDS/rRNA features, genetic code and configured length bounds;
 not every downloaded record will be eligible. Reference names are matched up the
@@ -197,7 +117,7 @@ supplied taxonomy hierarchy. No BLAST reference-selection index is needed.
 
 NOVOPlasty receives a derived COX1 seed, MitoFinder the annotated GenBank genome,
 mtGrasp its nucleotide sequence, and the gene screen its CDS/rRNA queries.
-ITSMito derives these products automatically; you do not need to build separate
+MitoMine derives these products automatically; you do not need to build separate
 mitochondrial protein or nucleotide BLAST databases manually.
 
 ## 5. BOLD COI references and taxonomy
@@ -221,7 +141,7 @@ Prepare it with:
 ```bash
 /home/ark/miniconda3/bin/conda run --no-capture-output \
   -p /home/ark/miniconda3/envs/itsme \
-  python /home/ark/MAB/bin/ITSMito/prepare_bold.py \
+  python /home/ark/MAB/bin/MitoMine/prepare_bold.py \
   /home/ark/MAB/NOAA/BOLD/BOLD_Public.02-Oct-2026.tsv \
   --source 'BOLD public snapshot 02-Oct-2026; https://bench.boldsystems.org/index.php/datapackage?id=BOLD_Public.02-Oct-2026' \
   -o /home/ark/MAB/NOAA/BOLD/prepared_fixed
@@ -239,31 +159,11 @@ Use an empty/new output directory. **Skip preparation if your existing
 The helper selects eligible COI records, creates matching FASTA/metadata IDs,
 retains taxonomy/source information and records input provenance. Its TSV field
 limit already supports large BOLD exports. The package's JSON descriptor is not
-the `metadata.tsv` expected by ITSMito; that TSV is generated by this helper.
+the `metadata.tsv` expected by MitoMine; that TSV is generated by this helper.
 
 Use both files from the **same preparation**. Do not combine the older 2025 BOLD
-FASTA/BLAST files with 2026 metadata. ITSMito builds its own BOLD BLAST index from
+FASTA/BLAST files with 2026 metadata. MitoMine builds its own BOLD BLAST index from
 `coi.fasta` on the first run, so no manual `makeblastdb` is required.
 Allow space for the downloaded/extracted export, prepared FASTA/metadata and the
 temporary BLAST index. The existing full prepared Belly library alone is about
 16 GB; preparation is not a small download or an in-place conversion.
-
-## Ready to run
-
-Use these resource arguments with the controller commands in
-[CONTROLLER.md](CONTROLLER.md):
-
-```bash
---genbank-dir /home/ark/MAB/NOAA/mitos_genbank \
---bold-fasta /home/ark/MAB/NOAA/BOLD/prepared_fixed/coi.fasta \
---bold-metadata /home/ark/MAB/NOAA/BOLD/prepared_fixed/metadata.tsv \
---mitos-refdir /home/ark/MAB/NOAA/mitos_data \
---mitos-refseqver refseq89m \
---itsme-db /home/ark/databases/itsme_db
-```
-
-These are arguments to append to a controller invocation, not a standalone shell
-command. Fill the sample sheet's intended identities and available taxonomy
-before running. The reference index and BOLD BLAST index are generated by ITSMito;
-database setup does not infer sample identities.
-

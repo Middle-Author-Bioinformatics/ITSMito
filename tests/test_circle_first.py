@@ -22,21 +22,6 @@ def test_defaults_stop_on_circle_and_leave_assembly_unlimited():
     assert pipeline.parser().parse_args(['--no-assemble']).no_assembly
 
 
-def test_first_read_circle_stops_mito_despite_taxonomy_and_gene_gates_but_runs_itsme(fixture):
-    code, events = run_circle(fixture, {'novoplasty':{'circular':True,'complete':False,'target':'mixed'},
-                                      'getorganelle':{'circular':True,'complete':True}},
-                              ['--branch','full','--itsme-db',str(fixture['itsmedb'])])
-    tools = [event['tool'] for event in events]
-    assert code == 0 and 'itsme' in tools and 'mitos2' in tools
-    assert all(tool not in tools for tool in ['getorganelle','mitofinder','mtgrasp','metaspades','megahit'])
-    result = summary(fixture)
-    assert result['circular'] and not result['accepted_by_policy']
-    assert result['target_status'] == 'unresolved'
-    assert result['recovery_selection'] == 'first_circular' and result['winning_method'] == 'novoplasty'
-    assert result['status'] == 'circular_recovered_annotated'
-    assert finished_sample(fixture['out']/'W30877')
-
-
 def test_second_read_circle_stops_remaining_methods_and_wgs(fixture):
     code, events = run_circle(fixture, {'novoplasty':{'circular':False,'complete':True},
                                       'getorganelle':{'circular':True,'complete':False,'target':'no'}})

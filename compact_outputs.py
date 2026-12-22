@@ -390,7 +390,7 @@ def compact_sample(root,remove=True,dry_run=False):
     # Resolve selected paths while native per-bin graphs and SPAdes path files
     # still exist. Reduced graphs/provenance remain outside disposable stage trees.
     standardize_layout(root)
-    from build_dashboard import collect_sample
+    from sample_evidence import collect_sample
     from graph_evidence import report_graphs
     display = collect_sample(root, root.parent)
     selected_graphs = report_graphs(root, root.parent, display, write=True)
